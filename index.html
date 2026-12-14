@@ -88,8 +88,8 @@
   .addrrow button:active{transform:scale(.98)}
   .addrrow button.done{background:#12743F;border-color:#12743F;color:#fff}
 
-  .foot{margin:30px 0 0;color:#6E6759;font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;line-height:1.9}
-  .foot .vid,.foot .host{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#8C8270}
+  .foot{margin:30px 0 0;color:#6E6759;font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;line-height:1.9;text-align:center}
+  .foot .vid{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#8C8270}
   .foot .sep{opacity:.5;padding:0 4px}
 
   @keyframes riseIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -123,7 +123,7 @@
       <button id="copy" type="button">Copia</button>
     </div>
   </section>
-  <p class="foot">Verifica privata<span class="sep">·</span><span class="vid" id="vid">—</span><br><span class="host" id="host"></span><span class="sep">·</span><span id="when"></span></p>
+  <p class="foot">Verifica privata<span class="sep">·</span><span class="vid" id="vid">—</span><br><span id="when"></span></p>
 </main>
 <script>
 (function () {
@@ -236,7 +236,6 @@
   el("sub").textContent = sub;
   el("sub").hidden = !sub || sub.trim().toUpperCase() === (el("brand").textContent || "").trim().toUpperCase();
   el("vid").textContent = fingerprint(location.search || name);
-  el("host").textContent = location.host || "in locale";
   try {
     el("when").textContent = new Date().toLocaleString("it-IT", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
   } catch (e) { el("when").textContent = new Date().toISOString().slice(0, 16).replace("T", " "); }
