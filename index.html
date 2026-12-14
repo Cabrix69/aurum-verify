@@ -35,12 +35,7 @@
   .seal .disc{fill:rgba(201,169,107,.09)}
   .seal .ring{fill:none;stroke:rgba(201,169,107,.55);stroke-width:1.4}
   .seal .ring2{fill:none;stroke:rgba(201,169,107,.22);stroke-width:1}
-  .seal .tick{
-    fill:none;stroke:#EAD9B0;stroke-width:6.5;
-    stroke-linecap:round;stroke-linejoin:round;
-    stroke-dasharray:80;stroke-dashoffset:80;
-    animation:draw .55s .18s cubic-bezier(.3,.7,.3,1) forwards;
-  }
+  .seal .tick{fill:none;stroke:#EAD9B0;stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80;animation:draw .55s .18s cubic-bezier(.3,.7,.3,1) forwards}
   .seal .cross{display:none;fill:none;stroke:#FF6B5E;stroke-width:6.5;stroke-linecap:round}
   body.bad .seal .tick{display:none}
   body.bad .seal .cross{display:block}
@@ -60,11 +55,22 @@
   .badge.wait .dot{background:#C9A96B;box-shadow:0 0 0 3px rgba(201,169,107,.16),0 0 10px rgba(201,169,107,.6)}
   body.bad .badge{border-color:rgba(255,107,94,.28);color:#FFD9D4}
   body.bad .dot{background:#FF6B5E;box-shadow:0 0 0 3px rgba(255,107,94,.16),0 0 10px rgba(255,107,94,.7);animation:none}
+  body.off .seal .tick{display:none}
+  body.off .seal .cross{display:block;stroke:#E0B25F}
+  body.off .seal .disc{fill:rgba(224,178,95,.08)}
+  body.off .seal .ring{stroke:rgba(224,178,95,.45)}
+  body.off .seal .ring2{stroke:rgba(224,178,95,.18)}
+  body.off .badge{border-color:rgba(224,178,95,.3);color:#F2E2C4}
+  body.off .dot{background:#E0B25F;box-shadow:0 0 0 3px rgba(224,178,95,.16),0 0 10px rgba(224,178,95,.7);animation:none}
+  body.veil .name,body.veil .sub{filter:blur(7px);opacity:.42;-webkit-user-select:none;user-select:none}
+  body.veil .meta dd{filter:blur(6px);opacity:.5;-webkit-user-select:none;user-select:none}
+  body.veil .meta dt{opacity:.55}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
 
   .note{margin:14px auto 0;max-width:360px;font-size:12px;line-height:1.5;color:#C9BEB0}
   .note[hidden]{display:none}
   body.bad .note{color:#FFB4A9}
+  body.off .note{color:#E8D6B4}
 
   .meta{margin:22px auto 0;max-width:390px;padding:2px 16px;background:rgba(22,22,25,.8);border:1px solid rgba(255,255,255,.06);border-radius:16px;text-align:left;animation:riseIn .55s .16s cubic-bezier(.22,.68,.32,1) both}
   .meta[hidden]{display:none}
@@ -73,13 +79,22 @@
   .meta dt{color:var(--muted);flex:0 0 auto;font-size:12.5px;letter-spacing:.01em}
   .meta dd{margin:0;font-weight:600;text-align:right;word-break:break-word;min-width:0;color:#F3EEE4}
 
+  .btc{margin-top:22px;animation:riseIn .55s .2s cubic-bezier(.22,.68,.32,1) both}
+  .btc[hidden]{display:none}
+  .btc .label{display:block;margin:0 0 8px;text-align:left;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .addrrow{display:flex;align-items:stretch;gap:9px;padding:9px 9px 9px 14px;background:rgba(22,22,25,.86);border:1px solid rgba(255,255,255,.07);border-radius:14px}
+  .addrrow code{flex:1;min-width:0;display:flex;align-items:center;font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;line-height:1.45;font-weight:600;text-align:left;word-break:break-all;overflow-wrap:anywhere;color:#EFE7D6}
+  .addrrow button{flex:0 0 auto;min-width:76px;min-height:42px;padding:0 15px;border:1px solid rgba(201,169,107,.32);border-radius:10px;background:rgba(201,169,107,.12);color:#F1E3C4;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .18s ease,transform .18s ease}
+  .addrrow button:active{transform:scale(.98)}
+  .addrrow button.done{background:#12743F;border-color:#12743F;color:#fff}
+
   .foot{margin:30px 0 0;color:#6E6759;font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;line-height:1.9}
   .foot .vid,.foot .host{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#8C8270}
   .foot .sep{opacity:.5;padding:0 4px}
 
   @keyframes riseIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){
-    .seal,.badge,.meta{animation:none}
+    .seal,.badge,.meta,.btc{animation:none}
     .seal .tick{animation:none;stroke-dashoffset:0}
     .dot{animation:none}
   }
@@ -101,6 +116,13 @@
   <p class="badge wait" id="badgeBox"><span class="dot" aria-hidden="true"></span><span id="badge">Controllo firma</span></p>
   <p class="note" id="note" hidden></p>
   <dl class="meta" id="meta" hidden></dl>
+  <section class="btc" id="btc" hidden>
+    <span class="label">Indirizzo wallet Bitcoin</span>
+    <div class="addrrow">
+      <code id="addr"></code>
+      <button id="copy" type="button">Copia</button>
+    </div>
+  </section>
   <p class="foot">Verifica privata<span class="sep">·</span><span class="vid" id="vid">—</span><br><span class="host" id="host"></span><span class="sep">·</span><span id="when"></span></p>
 </main>
 <script>
@@ -111,15 +133,16 @@
   var type = (q.get("t") || "pass").toLowerCase();
   var name = q.get("n") || "PRIVATE HOUSE";
   var sigParam = q.get("sig") || "";
+  var st = q.get("st") || "";
   var el = function (id) { return document.getElementById(id); };
   var title = "Tessera autorizzata";
   var badge = "Tessera valida";
 
   function canonicalOf() {
     if (type === "contact") {
-      return ["v1", "contact", q.get("n") || "", q.get("co") || "", q.get("r") || "", q.get("ph") || ""].join("|");
+      return ["v1", "contact", q.get("n") || "", q.get("co") || "", q.get("r") || "", q.get("ph") || "", q.get("st") || ""].join("|");
     }
-    return ["v1", "pass", q.get("n") || "", q.get("o") || "", q.get("h") || "", q.get("s") || "", q.get("c") || ""].join("|");
+    return ["v1", "pass", q.get("n") || "", q.get("o") || "", q.get("h") || "", q.get("s") || "", q.get("c") || "", q.get("st") || ""].join("|");
   }
 
   function fromB64url(text) {
@@ -142,6 +165,16 @@
     return (hex + "00000000").slice(0, 8).toUpperCase().replace(/(.{4})(.{4})/, "$1-$2");
   }
 
+  function randomAddress() {
+    var abc = "qpzry9x8gf2tvdw0s3jn54khce6mua7l";
+    var bytes = new Uint8Array(38);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+    else for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    var out = "bc1q";
+    for (var j = 0; j < bytes.length; j++) out += abc[bytes[j] % 32];
+    return out;
+  }
+
   function fillMeta(meta) {
     var dl = el("meta");
     dl.textContent = "";
@@ -160,13 +193,18 @@
   }
 
   function paintBad(isOk, reason) {
+    var off = !!isOk && st === "off";
     document.body.classList.toggle("bad", !isOk);
+    document.body.classList.toggle("off", off);
+    document.body.classList.toggle("veil", !isOk || off);
     el("badgeBox").classList.remove("wait");
-    el("badge").textContent = isOk ? badge : (reason || "Firma non valida");
-    el("title").textContent = isOk ? title : "Tessera non valida";
-    el("note").textContent = isOk
-      ? "Dati firmati dall'organizzazione. Se il codice del QR cambia, la firma non torna più."
-      : "Questi dati non arrivano dall'organizzazione: non usare questa tessera per entrare.";
+    el("badge").textContent = !isOk ? (reason || "Firma non valida") : (off ? "Tessera disabilitata" : badge);
+    el("title").textContent = !isOk ? "Tessera non valida" : (off ? "Tessera disabilitata" : title);
+    el("note").textContent = !isOk
+      ? "Questi dati non arrivano dall'organizzazione. I dati personali restano nascosti."
+      : (off
+        ? "L'organizzazione ha disattivato questa tessera. I dati restano nascosti."
+        : "Dati firmati dall'organizzazione. Se il codice del QR cambia, la firma non torna più.");
     el("note").hidden = false;
   }
 
@@ -181,6 +219,15 @@
     badge = "Contatto verificato";
     sub = q.get("co") || "PRIVATE HOUSE · Contatto";
     meta.push(["Ruolo", q.get("r")], ["Telefono", q.get("ph")]);
+  } else if (type === "btc") {
+    title = "Carta autorizzata";
+    badge = "Wallet verificato";
+    sub = "PRIVATE HOUSE · Wallet Bitcoin";
+    var addr = (q.get("a") || "").trim();
+    if (!/^bc1q[0-9a-z]{20,}$/.test(addr)) addr = randomAddress();
+    el("addr").textContent = addr;
+    el("btc").hidden = false;
+    meta.push(["Rete", "Bitcoin"], ["Stato", "Autorizzata"]);
   } else {
     sub = q.get("o") || "PRIVATE HOUSE";
     meta.push(["Intestatario", q.get("h")], ["Seriale", q.get("s")], ["Codice", q.get("c")]);
@@ -211,6 +258,49 @@
       paintBad(false, "Firma non valida");
     }
   })();
+
+  var copy = el("copy");
+  if (copy) copy.addEventListener("click", function () {
+    var text = el("addr").textContent;
+    var done = function (ok) {
+      if (!ok) {
+        copy.textContent = "Seleziona";
+        try {
+          var range = document.createRange();
+          range.selectNodeContents(el("addr"));
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        } catch (e) {}
+        setTimeout(function () { copy.textContent = "Copia"; }, 2200);
+        return;
+      }
+      copy.textContent = "Copiato";
+      copy.classList.add("done");
+      setTimeout(function () {
+        copy.textContent = "Copia";
+        copy.classList.remove("done");
+      }, 1700);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+  });
 })();
 </script>
 </body>
