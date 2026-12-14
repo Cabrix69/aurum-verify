@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07070A">
+<meta name="robots" content="noindex, nofollow">
+<title>Verifica · PRIVATE HOUSE</title>
+<style>
+  :root{
+    color-scheme:dark;
+    --gold:#C9A96B;--cream:#F5F0E6;--muted:#9A9284;
+    --serif:"Didot","Bodoni 72","Playfair Display",Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{
+    background:#07070A;color:var(--cream);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:grid;place-items:center;
+    min-height:100svh;padding:34px 20px calc(30px + env(safe-area-inset-bottom));
+    position:relative;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;
+    background:
+      radial-gradient(120% 62% at 50% -18%, rgba(201,169,107,.16), rgba(201,169,107,0) 62%),
+      radial-gradient(80% 50% at 50% 112%, rgba(201,169,107,.07), rgba(201,169,107,0) 60%);
+  }
+  main{width:100%;max-width:440px;text-align:center;position:relative;z-index:1}
+
+  .seal{width:112px;height:112px;margin:0 auto 22px;display:block;animation:sealIn .5s cubic-bezier(.22,.68,.32,1) both}
+  @keyframes sealIn{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+  .seal .disc{fill:rgba(201,169,107,.09)}
+  .seal .ring{fill:none;stroke:rgba(201,169,107,.55);stroke-width:1.4}
+  .seal .ring2{fill:none;stroke:rgba(201,169,107,.22);stroke-width:1}
+  .seal .tick{
+    fill:none;stroke:#EAD9B0;stroke-width:6.5;
+    stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:80;stroke-dashoffset:80;
+    animation:draw .55s .18s cubic-bezier(.3,.7,.3,1) forwards;
+  }
+  .seal .cross{display:none;fill:none;stroke:#FF6B5E;stroke-width:6.5;stroke-linecap:round}
+  body.bad .seal .tick{display:none}
+  body.bad .seal .cross{display:block}
+  body.bad .seal .disc{fill:rgba(255,107,94,.08)}
+  body.bad .seal .ring{stroke:rgba(255,107,94,.45)}
+  body.bad .seal .ring2{stroke:rgba(255,107,94,.18)}
+  @keyframes draw{to{stroke-dashoffset:0}}
+
+  .brand{margin:0;font-size:9.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);opacity:.9}
+  h1{margin:10px 0 0;font-size:clamp(22px,6vw,27px);line-height:1.15;font-weight:700;letter-spacing:-.022em}
+  .name{margin:14px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(30px,8.4vw,40px);line-height:1.06;letter-spacing:.005em;color:#FBF7EE}
+  .name[hidden],.sub[hidden]{display:none}
+  .sub{margin:8px 0 0;color:var(--muted);font-size:13.5px;line-height:1.45}
+
+  .badge{display:inline-flex;align-items:center;gap:8px;margin:20px 0 0;padding:8px 15px;border-radius:999px;background:rgba(23,23,26,.86);border:1px solid rgba(201,169,107,.2);font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#E4DCCB;animation:riseIn .5s .1s cubic-bezier(.22,.68,.32,1) both}
+  .dot{width:6px;height:6px;border-radius:50%;background:#3FD47F;flex:0 0 auto;box-shadow:0 0 0 3px rgba(63,212,127,.16),0 0 10px rgba(63,212,127,.75);animation:pulse 2.4s ease-in-out infinite}
+  .badge.wait .dot{background:#C9A96B;box-shadow:0 0 0 3px rgba(201,169,107,.16),0 0 10px rgba(201,169,107,.6)}
+  body.bad .badge{border-color:rgba(255,107,94,.28);color:#FFD9D4}
+  body.bad .dot{background:#FF6B5E;box-shadow:0 0 0 3px rgba(255,107,94,.16),0 0 10px rgba(255,107,94,.7);animation:none}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+
+  .note{margin:14px auto 0;max-width:360px;font-size:12px;line-height:1.5;color:#C9BEB0}
+  .note[hidden]{display:none}
+  body.bad .note{color:#FFB4A9}
+
+  .meta{margin:22px auto 0;max-width:390px;padding:2px 16px;background:rgba(22,22,25,.8);border:1px solid rgba(255,255,255,.06);border-radius:16px;text-align:left;animation:riseIn .55s .16s cubic-bezier(.22,.68,.32,1) both}
+  .meta[hidden]{display:none}
+  .meta div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13.5px;line-height:1.45}
+  .meta div:last-child{border-bottom:0}
+  .meta dt{color:var(--muted);flex:0 0 auto;font-size:12.5px;letter-spacing:.01em}
+  .meta dd{margin:0;font-weight:600;text-align:right;word-break:break-word;min-width:0;color:#F3EEE4}
+
+  .foot{margin:30px 0 0;color:#6E6759;font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;line-height:1.9}
+  .foot .vid,.foot .host{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#8C8270}
+  .foot .sep{opacity:.5;padding:0 4px}
+
+  @keyframes riseIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .seal,.badge,.meta{animation:none}
+    .seal .tick{animation:none;stroke-dashoffset:0}
+    .dot{animation:none}
+  }
+</style>
+</head>
+<body>
+<main>
+  <svg class="seal" viewBox="0 0 112 112" fill="none" aria-hidden="true">
+    <circle class="disc" cx="56" cy="56" r="50"/>
+    <circle class="ring" cx="56" cy="56" r="50"/>
+    <circle class="ring2" cx="56" cy="56" r="43"/>
+    <path class="tick" d="M35 57.5l14.5 14.5L77.5 43"/>
+    <path class="cross" d="M40 40l32 32M72 40L40 72"/>
+  </svg>
+  <p class="brand" id="brand">Private House</p>
+  <h1 id="title">Verifica in corso</h1>
+  <p class="name" id="name" hidden></p>
+  <p class="sub" id="sub" hidden></p>
+  <p class="badge wait" id="badgeBox"><span class="dot" aria-hidden="true"></span><span id="badge">Controllo firma</span></p>
+  <p class="note" id="note" hidden></p>
+  <dl class="meta" id="meta" hidden></dl>
+  <p class="foot">Verifica privata<span class="sep">·</span><span class="vid" id="vid">—</span><br><span class="host" id="host"></span><span class="sep">·</span><span id="when"></span></p>
+</main>
+<script>
+(function () {
+  "use strict";
+  var PUB = { kty: "EC", crv: "P-256", x: "UcBM8-6D3t_fkmPEa9Uk8U9xBWCrramYFQwOk-MyL-Y", y: "rVOzAoTmdZJb6hczjqRMAhea5HtaATCYo4lOaaqlZOM" };
+  var q = new URLSearchParams(location.search);
+  var type = (q.get("t") || "pass").toLowerCase();
+  var name = q.get("n") || "PRIVATE HOUSE";
+  var sigParam = q.get("sig") || "";
+  var el = function (id) { return document.getElementById(id); };
+  var title = "Tessera autorizzata";
+  var badge = "Tessera valida";
+
+  function canonicalOf() {
+    if (type === "contact") {
+      return ["v1", "contact", q.get("n") || "", q.get("co") || "", q.get("r") || "", q.get("ph") || ""].join("|");
+    }
+    return ["v1", "pass", q.get("n") || "", q.get("o") || "", q.get("h") || "", q.get("s") || "", q.get("c") || ""].join("|");
+  }
+
+  function fromB64url(text) {
+    var s = text.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function fingerprint(text) {
+    var h1 = 0x811c9dc5, h2 = 0x01000193;
+    for (var i = 0; i < text.length; i++) {
+      var c = text.charCodeAt(i);
+      h1 = (h1 ^ c) * 16777619 >>> 0;
+      h2 = (h2 + c * (i + 7)) * 2654435761 >>> 0;
+    }
+    var hex = (h1 >>> 0).toString(16) + (h2 >>> 0).toString(16);
+    return (hex + "00000000").slice(0, 8).toUpperCase().replace(/(.{4})(.{4})/, "$1-$2");
+  }
+
+  function fillMeta(meta) {
+    var dl = el("meta");
+    dl.textContent = "";
+    meta.forEach(function (pair) {
+      if (!pair[1]) return;
+      var row = document.createElement("div");
+      var dt = document.createElement("dt");
+      var dd = document.createElement("dd");
+      dt.textContent = pair[0];
+      dd.textContent = pair[1];
+      row.appendChild(dt);
+      row.appendChild(dd);
+      dl.appendChild(row);
+    });
+    dl.hidden = !dl.children.length;
+  }
+
+  function paintBad(isOk, reason) {
+    document.body.classList.toggle("bad", !isOk);
+    el("badgeBox").classList.remove("wait");
+    el("badge").textContent = isOk ? badge : (reason || "Firma non valida");
+    el("title").textContent = isOk ? title : "Tessera non valida";
+    el("note").textContent = isOk
+      ? "Dati firmati dall'organizzazione. Se il codice del QR cambia, la firma non torna più."
+      : "Questi dati non arrivano dall'organizzazione: non usare questa tessera per entrare.";
+    el("note").hidden = false;
+  }
+
+  el("name").textContent = name;
+  el("name").hidden = false;
+  document.title = name + " · Verifica";
+
+  var meta = [];
+  var sub = "";
+  if (type === "contact") {
+    title = "Scheda verificata";
+    badge = "Contatto verificato";
+    sub = q.get("co") || "PRIVATE HOUSE · Contatto";
+    meta.push(["Ruolo", q.get("r")], ["Telefono", q.get("ph")]);
+  } else {
+    sub = q.get("o") || "PRIVATE HOUSE";
+    meta.push(["Intestatario", q.get("h")], ["Seriale", q.get("s")], ["Codice", q.get("c")]);
+  }
+
+  el("sub").textContent = sub;
+  el("sub").hidden = !sub || sub.trim().toUpperCase() === (el("brand").textContent || "").trim().toUpperCase();
+  el("vid").textContent = fingerprint(location.search || name);
+  el("host").textContent = location.host || "in locale";
+  try {
+    el("when").textContent = new Date().toLocaleString("it-IT", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  } catch (e) { el("when").textContent = new Date().toISOString().slice(0, 16).replace("T", " "); }
+  fillMeta(meta);
+
+  (async function verify() {
+    if (!sigParam) { paintBad(false, "Firma assente"); return; }
+    if (!(window.crypto && crypto.subtle)) { paintBad(false, "Controllo non possibile"); return; }
+    try {
+      var key = await crypto.subtle.importKey("jwk", PUB, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+      var ok = await crypto.subtle.verify(
+        { name: "ECDSA", hash: "SHA-256" },
+        key,
+        fromB64url(sigParam),
+        new TextEncoder().encode(canonicalOf())
+      );
+      paintBad(!!ok, "Firma non valida");
+    } catch (e) {
+      paintBad(false, "Firma non valida");
+    }
+  })();
+})();
+</script>
+</body>
+</html>
